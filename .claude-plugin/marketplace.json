@@ -1,0 +1,13 @@
+{
+  "name": "pc-glowup",
+  "owner": { "name": "Vansh1252" },
+  "description": "Skills that make Windows laptops fast, fixed and smooth like a Mac.",
+  "plugins": [
+    {
+      "name": "pc-glowup",
+      "source": "./",
+      "description": "Make a Windows laptop fast and smooth like a Mac: fix broken drivers, failed BIOS updates and stuck restarts, then turn on smooth animations and install Mac-style apps.",
+      "version": "1.0.0"
+    }
+  ]
+}

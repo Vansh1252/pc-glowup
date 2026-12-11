@@ -1,0 +1,9 @@
+{
+  "name": "pc-glowup",
+  "description": "Make a Windows laptop fast and smooth like a Mac: fix broken drivers, failed BIOS updates and stuck restarts, then turn on smooth animations and install Mac-style apps.",
+  "version": "1.0.0",
+  "author": { "name": "Vansh1252" },
+  "repository": "https://github.com/Vansh1252/pc-glowup",
+  "license": "MIT",
+  "keywords": ["windows", "drivers", "bios", "performance", "smooth", "macos-style", "hp", "dell"]
+}
