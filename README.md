@@ -29,6 +29,14 @@ An AI agent skill for **Claude Code** and **OpenAI Codex** (and any agent that r
 
 A 60 Hz screen can feel smooth, but not like a 120 Hz MacBook. The skill tells you which you have.
 
+**3. Finds hidden things you don't know about** (report only, changes nothing)
+- Apps that can see your screen or track you: remote-access tools (AnyDesk, TeamViewer, UltraViewer…) and monitoring tools (TimeChamp, Hubstaff, ActivTrak…).
+- Programs that start by themselves but don't appear in Task Manager's Startup tab: scheduled tasks and services. Unsigned or missing files are flagged.
+- Background apps with no window that are using your memory.
+- Leftover drivers from software you uninstalled.
+- Hidden space users: temp files, update caches, Windows.old, the hibernation file, WSL/Docker disks.
+- Security: Defender status, past threats, hosts-file redirects, hidden proxy.
+
 ## Install
 
 ### Claude Code
@@ -68,6 +76,7 @@ cd skills\pc-glowup\scripts
 .\Tune-Smooth.ps1            # smoothness report (safe)
 .\Tune-Smooth.ps1 -Apply     # turn on animations, transparency, Best performance
 .\Tune-Smooth.ps1 -Install QuickLook,PowerToys,TranslucentTB,Lively
+.\Find-Hidden.ps1            # hidden apps, autostarts, leftovers, space, security (report only)
 ```
 
 Keep the laptop on the charger during BIOS updates.
@@ -83,6 +92,7 @@ skills/pc-glowup/        # the skill (same folder works in Claude Code and Codex
   scripts/
     Check-Drivers.ps1    # drivers, BIOS, restarts
     Tune-Smooth.ps1      # animations, power, apps
+    Find-Hidden.ps1      # hidden things report
 ```
 
 ## License

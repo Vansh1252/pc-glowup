@@ -1,11 +1,11 @@
 ---
 name: pc-glowup
-description: Make a Windows laptop fast and smooth like a Mac. Checks for broken or outdated drivers, failed BIOS/firmware updates and restarts that never finish, then fixes them (HP, Dell, any brand). Also turns on smooth animations, transparency and Best performance mode, finds what slows the PC down, and can install Mac-style apps (QuickLook, PowerToys, TranslucentTB, Lively). Use when the user says the PC is slow, laggy or not smooth, drivers aren't set up right, updates or restarts won't finish, or they want Windows to feel like macOS.
+description: Make a Windows laptop fast and smooth like a Mac. Checks for broken or outdated drivers, failed BIOS/firmware updates and restarts that never finish, then fixes them (HP, Dell, any brand). Also turns on smooth animations, transparency and Best performance mode, finds what slows the PC down, and can install Mac-style apps (QuickLook, PowerToys, TranslucentTB, Lively). Finds hidden things the user doesn't know about: remote-access or monitoring software, hidden startup tasks and services, background apps, leftover drivers, hidden space users, and security problems. Use when the user says the PC is slow, laggy or not smooth, drivers aren't set up right, updates or restarts won't finish, they want Windows to feel like macOS, or they ask what is hidden or running on their PC.
 ---
 
 # pc-glowup
 
-Two PowerShell scripts live in `scripts/` inside this skill's folder. `<skill-dir>` below means that folder's full path. Run them with your shell tool. On Windows, run them through PowerShell: `powershell -ExecutionPolicy Bypass -File "<skill-dir>\scripts\X.ps1"`.
+Three PowerShell scripts live in `scripts/` inside this skill's folder. `<skill-dir>` below means that folder's full path. Run them with your shell tool. On Windows, run them through PowerShell: `powershell -ExecutionPolicy Bypass -File "<skill-dir>\scripts\X.ps1"`.
 
 Always report first, explain the result in plain words, then fix only what the user agrees to.
 
@@ -61,8 +61,28 @@ It shows `[ok]` / `[!!]` for display refresh rate, GPU driver, animations, trans
 
 Be honest about the display. A 60 Hz screen can feel smooth, but never like a 120 Hz MacBook. If the panel supports a higher rate than the one in use, tell the user where to set it (Settings > Display > Advanced display).
 
+## Part 3: Find hidden things (`Find-Hidden.ps1`)
+
+Report only; it changes nothing. It takes about a minute. As admin it also shows threat history.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "<skill-dir>\scripts\Find-Hidden.ps1"
+```
+
+- **[1] Screen-access and tracking apps.** Remote access (AnyDesk, TeamViewer, UltraViewer, Parsec…) and employee or parental monitoring (TimeChamp, Hubstaff, ActivTrak…). Ask the user whether they or their employer installed each one. **Never uninstall monitoring software on a work laptop**; it may be the employer's. If the user doesn't recognise one, tell them to uninstall it in Settings > Apps and change their passwords.
+- **[2] Hidden autostarts.** Scheduled tasks and auto-start services that Task Manager's Startup tab doesn't show. Entries marked UNSIGNED or FILE MISSING deserve a look. FILE MISSING usually means a leftover from an uninstalled app, so the entry is safe to remove. Only with permission:
+  - Delete a task: `Unregister-ScheduledTask -TaskName X`
+  - Disable a service: `Set-Service X -StartupType Disabled` (admin)
+- **[3] Background apps with no window,** sorted by memory. Tell the user what each one is.
+- **[4] Leftover drivers.**
+  - "Older copies" are harmless rollback copies.
+  - "Not connected" packages are mostly for hardware the user plugs in sometimes, or for other models in the OEM's driver pack (e.g. dozens of webcam variants).
+  - Point out leftovers from uninstalled software, like AnyDesk's print driver or Intel XTU.
+- **[5] Hidden space users.** Items marked "(safe to clean)" can be cleaned in Settings > System > Storage > Temporary files. Never delete the driver store by hand.
+- **[6] Security.** Defender status, past threats, hosts-file redirects and proxy settings. For past threats, send the user to Windows Security > Protection history. For an unexpected proxy or hosts entry, ask whether they or their work set it up.
+
 ## Rules
 
-- Report first. Never delete drivers, rename system folders or install apps without the user saying yes.
+- Report first. Never delete drivers, rename system folders, uninstall apps, remove tasks or services, or install apps without the user saying yes.
 - BIOS updates need the charger plugged in. Never let the laptop lose power mid-flash.
 - If `-Fix` says "nothing to update" but old drivers remain, they're the OEM's latest. Say so and stop.
